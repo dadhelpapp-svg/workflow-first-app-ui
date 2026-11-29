@@ -48,6 +48,8 @@ Use [`tool-routing.md`](tool-routing.md) to choose among the reviewed design, mo
 
 When [Impeccable](https://github.com/pbakaus/impeccable) is explicitly approved and installed for the project, use its project context and narrow `critique`, `audit`, or detector passes as additional evidence for an existing interface. Pin or record the version, review its installer and hooks, and do not run live-edit mode against a deployed site or with bypassed safeguards. Impeccable findings do not replace browser workflows or business-rule tests.
 
+When a project has an approved Figma file and the Figma MCP server is configured, read the relevant frames, variables, and components from it before implementing, then map the result onto existing components and tokens rather than pasting generated markup. When Emil Kowalski's motion skills are installed, use them for bounded animation review or performance passes after the visual direction is set; they follow the same reduced-motion rule as above.
+
 When Hallmark is already installed and its scope applies, follow its own design and render gates. Do not run two broad redesign systems against the same screen without a clear role for each.
 
 Optional third-party design tools must be reviewed and installed explicitly. They are not silent dependencies of this skill.

@@ -2,6 +2,22 @@
 
 All notable changes to this repository are documented here.
 
+## [2.1.0] - 2026-11-29
+
+### Added
+
+- Emil Kowalski's skills in `references/tool-routing.md` as a conditional motion and interaction specialist, with guidance to install only the needed skills.
+- The official Figma MCP server in `references/tool-routing.md` as a conditional design-source tool, with seat and rate-limit boundaries.
+- Claude Code and Codex setup commands for both optional sources.
+- Design-guide notes on using a Figma file and the motion skills without overriding project components, tokens, or business rules.
+- A vendored copy of all 20 of Emil Kowalski's skills in `vendor/emilkowalski-skills/` (MIT, pinned to commit `3fea8f7`), with its license and an `upstream.json` record.
+- `scripts/vendor_skills.py` with `--check` (reports a newer upstream commit), `--update` (re-syncs the copy for review), and `--install`.
+- `SKILL.md` tells the agent to check the vendored skills for updates and ask before updating.
+
+### Changed
+
+- The install helpers also install the vendored skills next to this skill and report available updates. Opt out with `WORKFLOW_FIRST_SKIP_VENDOR=1` or `-SkipVendorSkills`.
+
 ## [2.0.0] - 2026-11-28
 
 This release combines the end-to-end consolidation from pull request #1 with the Claude Code migration (1.2.0) and Spec Kit standard (1.3.0). The migrated handoff, browser-testing, setup-checklist, Spec Kit, and example files are kept.

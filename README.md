@@ -29,6 +29,7 @@ It helps an agent:
 - [`PROJECT_SETUP_CHECKLIST.md`](PROJECT_SETUP_CHECKLIST.md) defines the minimum runnable baseline expected before handoff.
 - [`SPEC_DRIVEN_DEVELOPMENT.md`](SPEC_DRIVEN_DEVELOPMENT.md) explains when and how to use [GitHub Spec Kit](https://github.com/github/spec-kit) in application projects with Claude Code and Codex, and [`templates/SPEC_KIT_CONSTITUTION.md`](templates/SPEC_KIT_CONSTITUTION.md) seeds a Spec Kit constitution from these standards.
 - [`BROWSER_TESTING.md`](BROWSER_TESTING.md) defines the Playwright MCP setup, browser workflow, tool boundaries, and reporting standard.
+- [`vendor/emilkowalski-skills/`](vendor/emilkowalski-skills/upstream.json) is a pinned MIT copy of Emil Kowalski's 20 motion and interaction skills. The install helpers place them next to this skill, and `python scripts/vendor_skills.py --check` reports upstream updates.
 - [`SECURITY.md`](SECURITY.md) defines credential, data, browser-profile, and authorization boundaries.
 
 ## Repository scope

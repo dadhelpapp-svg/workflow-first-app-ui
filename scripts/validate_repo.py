@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 import sys
 from pathlib import Path
@@ -39,9 +40,12 @@ REQUIRED_FILES = (
     "scripts/bootstrap_project.py",
     "scripts/install.ps1",
     "scripts/install.sh",
+    "scripts/vendor_skills.py",
     "templates/CLAUDE_HANDOFF.md",
     "templates/PROJECT_BRIEF.md",
     "templates/SPEC_KIT_CONSTITUTION.md",
+    "vendor/emilkowalski-skills/LICENSE",
+    "vendor/emilkowalski-skills/upstream.json",
 )
 
 MARKDOWN_LINK = re.compile(r"(?<!!)\[[^\]]+\]\(([^)]+)\)")
@@ -162,6 +166,29 @@ def validate_bootstrap_reference(errors: list[str]) -> None:
         errors.append("agents/openai.yaml must allow implicit invocation")
 
 
+def validate_vendor(errors: list[str]) -> None:
+    vendor = ROOT / "vendor/emilkowalski-skills"
+    try:
+        upstream = json.loads((vendor / "upstream.json").read_text(encoding="utf-8"))
+    except ValueError as error:
+        errors.append(f"vendor upstream.json is not valid JSON: {error}")
+        return
+    for key in ("repository", "branch", "commit", "synced", "license"):
+        if not upstream.get(key):
+            errors.append(f"vendor upstream.json is missing {key}")
+    if not re.fullmatch(r"[0-9a-f]{40}", upstream.get("commit", "")):
+        errors.append("vendor upstream.json commit must be a full 40-character SHA")
+    skills_root = vendor / "skills"
+    skills = [path for path in skills_root.iterdir() if path.is_dir()] if skills_root.is_dir() else []
+    if not skills:
+        errors.append("vendor/emilkowalski-skills/skills has no skills")
+    for skill in skills:
+        if not (skill / "SKILL.md").is_file():
+            errors.append(f"vendored skill has no SKILL.md: {skill.relative_to(ROOT)}")
+    if "vendor_skills.py --check" not in (ROOT / "SKILL.md").read_text(encoding="utf-8"):
+        errors.append("SKILL.md must tell the agent to check vendored skills for updates")
+
+
 def validate_secrets(errors: list[str]) -> None:
     text_suffixes = {".md", ".ps1", ".py", ".sh", ".yaml", ".yml"}
     text_files = sorted(
@@ -195,6 +222,7 @@ def main() -> int:
     validate_version(errors)
     validate_source_review(errors)
     validate_bootstrap_reference(errors)
+    validate_vendor(errors)
     validate_secrets(errors)
 
     if errors:

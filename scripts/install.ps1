@@ -2,6 +2,10 @@
 .SYNOPSIS
 Install or update the workflow-first-app-ui skill.
 
+.DESCRIPTION
+Each install also copies the vendored Emil Kowalski skills next to this skill
+and checks whether upstream has a newer version. Pass -SkipVendorSkills to skip them.
+
 .EXAMPLE
 .\scripts\install.ps1                   # Claude Code: ~\.claude\skills\workflow-first-app-ui
 .\scripts\install.ps1 -Target Codex     # Codex: $env:CODEX_HOME or ~\.codex
@@ -12,7 +16,8 @@ Install or update the workflow-first-app-ui skill.
 param(
     [string]$Destination,
     [ValidateSet('Claude', 'Codex', 'All')]
-    [string]$Target = 'Claude'
+    [string]$Target = 'Claude',
+    [switch]$SkipVendorSkills
 )
 
 $ErrorActionPreference = 'Stop'
@@ -54,16 +59,29 @@ function Install-Skill([string]$Path) {
         }
     }
 
-    $Validator = Join-Path $Path 'scripts\validate_repo.py'
     if (Get-Command python -ErrorAction SilentlyContinue) {
-        python $Validator
+        $Python = @('python')
     } elseif (Get-Command py -ErrorAction SilentlyContinue) {
-        py -3 $Validator
+        $Python = @('py', '-3')
     } else {
         throw 'Python 3 is required to validate the installed skill.'
     }
+    $PythonExe = $Python[0]
+    $PythonArgs = @($Python | Select-Object -Skip 1)
+
+    & $PythonExe @PythonArgs (Join-Path $Path 'scripts\validate_repo.py')
     if ($LASTEXITCODE -ne 0) {
         throw 'The installed skill failed validation.'
+    }
+
+    if (-not $SkipVendorSkills) {
+        $VendorScript = Join-Path $Path 'scripts\vendor_skills.py'
+        & $PythonExe @PythonArgs $VendorScript --install (Split-Path -Parent $Path)
+        if ($LASTEXITCODE -ne 0) {
+            throw 'Unable to install the vendored skills.'
+        }
+        & $PythonExe @PythonArgs $VendorScript --check
+        $global:LASTEXITCODE = 0
     }
 
     Write-Output "Workflow-First Development is ready at $Path. Start a new Claude Code or Codex session to refresh skills."
