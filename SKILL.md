@@ -40,6 +40,8 @@ Operational interfaces should lead with current work, exceptions, and next actio
 
 Read [`references/design-guide.md`](references/design-guide.md) for the portable design defaults, including motion, and [`references/tool-routing.md`](references/tool-routing.md) before selecting an external design or verification tool. Use Hallmark or another installed design-review skill when its scope applies, and use browser inspection for rendered behavior; neither replaces application tests.
 
+This repository vendors [Emil Kowalski's motion and interaction skills](vendor/emilkowalski-skills/upstream.json), and the install helpers place them next to this skill. Before the first use of one of them in a session, run `python scripts/vendor_skills.py --check` from this skill's directory. If it reports an update, tell the user, link the compare URL it prints, and offer to run `--update` and open a pull request after reviewing the diff. Do not update silently, and keep using the pinned copy until the user decides.
+
 ## Implement in bounded slices
 
 Choose a thin vertical slice that reaches a user-visible or API-observable outcome. Keep business transitions in testable domain or service boundaries. Reuse tokens for color, type, spacing, radius, focus, status, and motion, and adapt imported markup to existing component APIs. Preserve compatibility deliberately. Add dependencies only when their benefit exceeds integration and maintenance cost.

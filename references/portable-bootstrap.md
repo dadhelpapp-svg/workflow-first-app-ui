@@ -2,7 +2,7 @@
 
 ## Install or update the skill
 
-Clone the repository into the Claude Code skills directory (`~/.claude/skills/workflow-first-app-ui`), the Codex skills directory (`~/.codex/skills/workflow-first-app-ui`), or both on each device, or run the platform helper in `scripts/` (`--codex` or `--all` for the shell helper, `-Target Codex` or `-Target All` for PowerShell). The helpers only fast-forward an existing checkout; they do not overwrite divergent local changes, and they run the repository validator after installing.
+Clone the repository into the Claude Code skills directory (`~/.claude/skills/workflow-first-app-ui`), the Codex skills directory (`~/.codex/skills/workflow-first-app-ui`), or both on each device, or run the platform helper in `scripts/` (`--codex` or `--all` for the shell helper, `-Target Codex` or `-Target All` for PowerShell). The helpers only fast-forward an existing checkout; they do not overwrite divergent local changes, and they run the repository validator after installing. They also copy the vendored Emil Kowalski skills into the same skills folder and report whether upstream has a newer version. Set `WORKFLOW_FIRST_SKIP_VENDOR=1` (shell) or pass `-SkipVendorSkills` (PowerShell) to skip them. A vendored skill folder that already exists without the `.workflow-first-vendored` marker, such as one installed with `npx skills add`, is left alone.
 
 After installation or update:
 
