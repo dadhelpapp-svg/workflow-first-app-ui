@@ -2,6 +2,13 @@
 
 All notable changes to this repository are documented here.
 
+## [2.3.0] - 2026-11-30
+
+### Added
+
+- Google Chrome's [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) (Apache-2.0) in `references/tool-routing.md` as a recommended conditional reference for current native HTML, CSS, and client-side JavaScript patterns, with Claude Code and Codex plugin install commands and its telemetry opt-out.
+- `SKILL.md` tells the agent to search Modern Web Guidance, when installed, before hand-writing a platform capability or adding a dependency for one.
+
 ## [2.0.0] - 2026-11-28
 
 This release combines the end-to-end consolidation from pull request #1 with the Claude Code migration (1.2.0) and Spec Kit standard (1.3.0). The migrated handoff, browser-testing, setup-checklist, Spec Kit, and example files are kept.

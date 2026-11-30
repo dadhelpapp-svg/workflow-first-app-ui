@@ -38,7 +38,7 @@ Import the smallest useful unit and preserve routing, state, permissions, data o
 
 Operational interfaces should lead with current work, exceptions, and next actions. Make summaries traceable to the records behind them. Treat mobile as prioritization and reflow, not a scaled desktop. Include loading, empty, error, permission-limited, and recovery states. Do not invent metrics, testimonials, capabilities, or production readiness.
 
-Read [`references/design-guide.md`](references/design-guide.md) for the portable design defaults, including motion, and [`references/tool-routing.md`](references/tool-routing.md) before selecting an external design or verification tool. Use Hallmark or another installed design-review skill when its scope applies, and use browser inspection for rendered behavior; neither replaces application tests.
+Read [`references/design-guide.md`](references/design-guide.md) for the portable design defaults, including motion, and [`references/tool-routing.md`](references/tool-routing.md) before selecting an external design or verification tool. Use Hallmark or another installed design-review skill when its scope applies, and use browser inspection for rendered behavior; neither replaces application tests. When Modern Web Guidance is installed, search it before hand-writing HTML, CSS, or client-side JavaScript for a platform capability or adding a dependency for one.
 
 ## Implement in bounded slices
 
