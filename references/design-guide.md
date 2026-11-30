@@ -38,6 +38,7 @@ These defaults are inferred from repeated project decisions and corrections. An 
 - Every interactive element needs an immediate visible `:focus-visible` state. Dialogs need Escape, focus containment, and focus restoration.
 - Keep touch targets usable, preserve zoom and reflow, avoid color-only meaning, and honor reduced motion.
 - Keep motion purposeful and short. For a moving selection indicator, such as an active-tab or navigation pill, animate one shared indicator element rather than each item. Prefer CSS transitions or the Web Animations API before adding an animation library, and under `prefers-reduced-motion: reduce` move the indicator without the animation.
+- When animated or illustrated content needs a style the project has not set, ask the user to choose one; see [`animation-styles.md`](animation-styles.md).
 - Verify contrast and behavior in the rendered application. A static scan is useful evidence but not a conformance claim.
 
 ## Design review tools

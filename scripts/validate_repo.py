@@ -29,6 +29,7 @@ REQUIRED_FILES = (
     "agents/openai.yaml",
     "examples/existing-ui-change-handoff.md",
     "examples/new-react-project-handoff.md",
+    "references/animation-styles.md",
     "references/component-sources.md",
     "references/design-guide.md",
     "references/development-standard.md",
@@ -187,6 +188,8 @@ def validate_vendor(errors: list[str]) -> None:
             errors.append(f"vendored skill has no SKILL.md: {skill.relative_to(ROOT)}")
     if "vendor_skills.py --check" not in (ROOT / "SKILL.md").read_text(encoding="utf-8"):
         errors.append("SKILL.md must tell the agent to check vendored skills for updates")
+    if "references/animation-styles.md" not in (ROOT / "SKILL.md").read_text(encoding="utf-8"):
+        errors.append("SKILL.md must route animation style choices to references/animation-styles.md")
 
 
 def validate_secrets(errors: list[str]) -> None:

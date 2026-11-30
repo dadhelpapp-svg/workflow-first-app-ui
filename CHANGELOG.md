@@ -2,6 +2,14 @@
 
 All notable changes to this repository are documented here.
 
+## [2.2.0] - 2026-11-30
+
+### Added
+
+- `references/animation-styles.md`: when a task creates or restyles animated or illustrated content and the project has no chosen style, the agent asks the user to pick an animation style instead of choosing silently. It includes an editable default list of ten styles (soft clay 3D, flat cartoon, blueprint, Riso print, 16-bit pixel, ink silhouette, rubber hose, ASCII, cardboard cutout, 90s low poly) and records the choice so it is not asked again.
+- `SKILL.md`, the design guide, the Emil Kowalski tool-routing row, and the README point to the new reference.
+- The validator requires the new reference and its `SKILL.md` link.
+
 ## [2.1.0] - 2026-11-29
 
 ### Added
