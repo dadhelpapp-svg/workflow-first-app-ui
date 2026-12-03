@@ -2,6 +2,13 @@
 
 All notable changes to this repository are documented here.
 
+## [2.4.0] - 2026-12-03
+
+### Added
+
+- Three image skills from the free [Open Higgsfield skills](https://github.com/mojomast/open-higgsfield-skills) pack (MIT, reviewed at commit `5a1a2d4`) in `references/tool-routing.md` as a conditional asset generator: `flux3-klein-stills`, `image-edit`, and `background-matte`. They run open-weights models on a ComfyUI server the user provides. Setup commands install just those three for Claude Code and Codex, and the entry records VRAM estimates, weight-license cautions, and why the other 34 video skills are not adopted.
+- `SKILL.md` points to those boundaries when the skills are installed: generated assets never replace real content, project icons, or accessible markup.
+
 ## [2.3.0] - 2026-11-30
 
 ### Added
