@@ -2,6 +2,13 @@
 
 All notable changes to this repository are documented here.
 
+## [2.4.0] - 2026-12-03
+
+### Added
+
+- Higgsfield AI's [skills](https://github.com/higgsfield-ai/skills) (MIT, reviewed at v0.14.0) in `references/tool-routing.md` as a conditional asset generator. Only `higgsfield-generate` (interface imagery) and `higgsfield-brandkit` (brand identity for new projects) are adopted, with setup commands that install just those two for Claude Code and Codex. The website builder and the marketing, product-photo, and video skills are recorded as not adopted, with reasons.
+- `SKILL.md` points to those boundaries when Higgsfield is installed: generated assets never replace real content, project icons, or accessible markup.
+
 ## [2.3.0] - 2026-11-30
 
 ### Added

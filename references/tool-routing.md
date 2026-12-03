@@ -2,7 +2,7 @@
 
 Use external tools by role. Do not install several broad visual-direction systems and let them compete over the same interface. Project instructions and an implemented design system remain authoritative.
 
-Last reviewed: 2026-11-30. Repository activity, stars, licenses, pricing, and install behavior can change; verify them again before adoption.
+Last reviewed: 2026-12-03. Repository activity, stars, licenses, pricing, and install behavior can change; verify them again before adoption.
 
 | Source | Decision | Appropriate role | Important boundary |
 | --- | --- | --- | --- |
@@ -14,6 +14,7 @@ Last reviewed: 2026-11-30. Repository activity, stars, licenses, pricing, and in
 | [Unslop](https://github.com/heydamir/unslop) | Explicit-use redesign aid | Structured diagnosis and redesign of an existing generic-looking interface | Its CC BY 4.0 license requires attribution. It overlaps broad redesign tools, so select it deliberately instead of stacking it with Hallmark, Taste Skill, or an Impeccable redesign pass. |
 | [Taste Skill](https://github.com/Leonxlnx/taste-skill) | Optional visual-direction system | Greenfield marketing or company sites that need an explicitly chosen art direction | Broad scope, hooks, runtime requirements, and a large asset surface make it unsuitable as a silent global default. Review and pin before installation. |
 | [Transitions](https://github.com/Jakubantalik/transitions.dev) | Conditional motion specialist | A project that specifically needs transition design or bounded motion recipes | Honor reduced motion. Verify the free/Pro boundary and redistribution terms. Hosted source-fix services require explicit approval and a privacy review. |
+| [Higgsfield skills](https://github.com/higgsfield-ai/skills) | Conditional asset generator; adopt `higgsfield-generate` and `higgsfield-brandkit` only | `higgsfield-generate` for bespoke interface imagery (hero, empty-state, onboarding, and illustration assets, plus SVG or GIF output) once the screen's layout and content are settled. `higgsfield-brandkit` when a project has no brand yet and needs a palette, logo mark, and typography to turn into design tokens | MIT, reviewed at v0.14.0 (commit `2700040`). Installed per agent, not vendored, because every job calls the hosted Higgsfield CLI and spends account credits. It needs `higgsfield auth login`; check `higgsfield generate cost` before large batches. Generated assets are content, not interface structure: never use them in place of real data, text, icons from the project's set, or accessible markup, and give each image alt text. Brandkit output feeds the project's tokens and `DESIGN.md`; it does not override an existing design system or supplied brand assets. Brandkit may ask to install local tools (Playwright Chromium, ImageMagick, LibreOffice, and others) for full exports. Not adopted: `higgsfield-websites` (builds and deploys on Higgsfield's own React and Cloudflare stack, which conflicts with project stack choice and existing-system research), and the product-photoshoot, marketplace-cards, soul-id, faceless-video, video-explainer, and youtube-thumbnail skills (marketing and video work outside this skill's scope). |
 | [BoardUI](https://github.com/BoardUI/boardui) | Conditional baseline or component donor | New Next.js and Tailwind v4 dashboards or agentic interfaces whose stack matches | It is a UI library with free and paid surfaces, not universal project authority. Verify the exact item and do not introduce a second component system into an established application. |
 
 ## Selection rule
@@ -38,5 +39,20 @@ export DISABLE_TELEMETRY=1
 ```
 
 The plugin also ships a `chrome-extensions` skill; it only activates for browser-extension work. If a project has a browser-support policy, record it in the project's `AGENTS.md` so the skill's fallback advice follows it.
+
+### Setup commands for Higgsfield skills
+
+Install only the two adopted skills, once per agent, after the project approves Higgsfield use and spend. The Claude Code plugin marketplace installs all nine skills, so prefer `npx skills` with explicit skill names.
+
+```sh
+# Higgsfield CLI (review the script first), then sign in interactively
+curl -fsSL https://raw.githubusercontent.com/higgsfield-ai/cli/main/install.sh | sh
+higgsfield auth login
+
+# Claude Code and Codex
+npx skills@latest add higgsfield-ai/skills -g -a claude-code codex --skill higgsfield-generate --skill higgsfield-brandkit
+```
+
+Start a new session so the skills load. Agents must not run `higgsfield auth login` for the user, and should confirm the expected credit cost before a large or video generation batch.
 
 Before installing or copying from an external source, record its current commit or version, license and attribution, maintenance activity, relevant scripts or hooks, dependency and stack compatibility, accessibility assumptions, paid boundaries, and the exact files or commands adopted. Do not silently install any source listed here.
