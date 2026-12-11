@@ -16,6 +16,8 @@ Inspect the repository, project instructions, current branch and changes, archit
 
 ## 2. Reuse before creating
 
+Recall relevant trusted records from the [project brain](project-brain.md) first. Treat them as prior evidence, not as authority over the current project.
+
 For an existing project, trace the workflow through its current routes, components, domain functions, integrations, and tests before editing.
 
 For a substantial feature whose requirements are still ambiguous, a written specification may come first; if the project uses GitHub Spec Kit, follow [`../SPEC_DRIVEN_DEVELOPMENT.md`](../SPEC_DRIVEN_DEVELOPMENT.md).
@@ -70,5 +72,7 @@ Use a feature branch and open a pull request when requested. A request to implem
 ## 8. Handoff without rediscovery
 
 Use the project brief and the [handoff standard](../CHAT_TO_CLAUDE_HANDOFF.md) and [template](../templates/CLAUDE_HANDOFF.md) when work crosses devices or conversations. Include the starting commit, exact commands and results, changed behavior, relevant paths, remaining bounded tasks, risks, and approval-gated actions. Prefer links to committed project files over copying large instruction blocks.
+
+Propose each genuinely reusable, verified discovery as a project-brain candidate and list it in the handoff. Promoting a candidate to a trusted record requires the user's explicit approval.
 
 Completion means the acceptance criteria are met with recorded evidence and no required work remains. A scaffold, static scan, or passing unit suite alone is not a working application.

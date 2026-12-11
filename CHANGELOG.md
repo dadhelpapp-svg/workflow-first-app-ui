@@ -2,6 +2,21 @@
 
 All notable changes to this repository are documented here.
 
+## [2.5.0] - 2026-12-11
+
+### Added
+
+- A local, file-based project brain. `scripts/project_brain.py` stores reusable records as JSON outside the project (`~/.project-brain` by default), searches them by task, stack, capability, and type, and keeps agent-proposed lessons in a candidate inbox until `promote --approved-by` records an explicit approval.
+- Project-brain validation for malformed records, duplicates and near-duplicates, missing provenance, broken references, secret-like content, and generic advice.
+- `equation` and `functionality` record types. Equations store an arithmetic expression, variable meanings and units, and worked examples that validation evaluates with a restricted evaluator; functionality records need a stored implementation or source.
+- `component-library` and `animation` record types. Libraries record their source, version, access (free, paid, mixed, or user-licensed), and install command; animations record technique, style, timing, and reduced-motion behavior; and `assets <id>` prints a record's stored files so agents reuse them instead of inventing new ones.
+- `references/project-brain.md`, with routing from `SKILL.md`, `AGENTS.md`, and the development standard.
+- A stdlib `unittest` suite in `tests/`, run in CI.
+
+### Changed
+
+- `scripts/bootstrap_project.py` also adds a marked project-brain block to a project's `AGENTS.md`, and `--check` requires it. Rerun the bootstrap in projects bootstrapped before 2.5.0.
+
 ## [2.3.0] - 2026-11-30
 
 ### Added

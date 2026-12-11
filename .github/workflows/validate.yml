@@ -17,6 +17,8 @@ jobs:
           python-version: "3.12"
       - name: Validate skill package
         run: python scripts/validate_repo.py
+      - name: Run script tests
+        run: python -m unittest discover -s tests
       - name: Check shell helper syntax
         run: sh -n scripts/install.sh
 

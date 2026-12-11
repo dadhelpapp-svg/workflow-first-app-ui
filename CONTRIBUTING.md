@@ -28,6 +28,7 @@ Run:
 
 ```sh
 python scripts/validate_repo.py
+python -m unittest discover -s tests
 ```
 
 Also syntax-check changed helper scripts and manually review instructions for clarity, duplication, and unintended authority. Pull requests should state what was tested and what remains unverified.
