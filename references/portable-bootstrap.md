@@ -20,7 +20,7 @@ Run:
 python /path/to/workflow-first-app-ui/scripts/bootstrap_project.py /path/to/project
 ```
 
-The helper copies `templates/PROJECT_BRIEF.md` when absent, idempotently adds a marked workflow-first block to `AGENTS.md`, and makes sure `CLAUDE.md` imports `@AGENTS.md` so Claude Code and Codex read the same block. Existing project instructions are preserved. Complete the brief before greenfield code so the research decision and acceptance evidence travel with the project.
+The helper copies `templates/PROJECT_BRIEF.md` when absent, idempotently adds marked workflow-first and [project-brain](project-brain.md) blocks to `AGENTS.md`, and makes sure `CLAUDE.md` imports `@AGENTS.md` so Claude Code and Codex read the same block. Existing project instructions are preserved. Complete the brief before greenfield code so the research decision and acceptance evidence travel with the project.
 
 Run this in local setup or CI to make a missing reference fail visibly:
 

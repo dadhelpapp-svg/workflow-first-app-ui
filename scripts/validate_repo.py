@@ -33,15 +33,19 @@ REQUIRED_FILES = (
     "references/development-standard.md",
     "references/existing-system-research.md",
     "references/portable-bootstrap.md",
+    "references/project-brain.md",
     "references/source-audit.md",
     "references/tool-routing.md",
     "references/verification.md",
     "scripts/bootstrap_project.py",
     "scripts/install.ps1",
     "scripts/install.sh",
+    "scripts/project_brain.py",
     "templates/CLAUDE_HANDOFF.md",
     "templates/PROJECT_BRIEF.md",
     "templates/SPEC_KIT_CONSTITUTION.md",
+    "tests/test_bootstrap_project.py",
+    "tests/test_project_brain.py",
 )
 
 MARKDOWN_LINK = re.compile(r"(?<!!)\[[^\]]+\]\(([^)]+)\)")
@@ -85,6 +89,7 @@ def validate_skill(errors: list[str]) -> None:
         "references/verification.md",
         "references/portable-bootstrap.md",
         "references/tool-routing.md",
+        "references/project-brain.md",
     )
     for target in required_links:
         if target not in text:
@@ -153,6 +158,9 @@ def validate_bootstrap_reference(errors: list[str]) -> None:
         "/workflow-first-app-ui",
         "$workflow-first-app-ui",
         "@AGENTS.md",
+        "<!-- project-brain:start -->",
+        "project_brain.py recall",
+        "explicitly approves",
     ):
         if phrase not in bootstrap:
             errors.append(f"bootstrap helper is missing required project reference: {phrase}")

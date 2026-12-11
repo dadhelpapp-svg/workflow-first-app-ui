@@ -19,6 +19,7 @@ It helps an agent:
 - [`references/design-guide.md`](references/design-guide.md) records the portable UI, UX, accessibility, and motion defaults.
 - [`references/tool-routing.md`](references/tool-routing.md) assigns external design and verification tools non-conflicting roles.
 - [`references/verification.md`](references/verification.md) defines proportional quality gates.
+- [`references/project-brain.md`](references/project-brain.md) defines the local project brain: recall, candidates, validation, and the approval gate.
 - [`references/portable-bootstrap.md`](references/portable-bootstrap.md) covers installation, project bootstrap, and cross-device handoff.
 - [`references/source-audit.md`](references/source-audit.md) records public-source verification and audit limits.
 - [`references/component-sources.md`](references/component-sources.md) lists reviewed free component sources.
@@ -90,11 +91,23 @@ From this repository, add a project brief and a workflow-first reference to an a
 python scripts/bootstrap_project.py /path/to/project
 ```
 
-This copies `PROJECT_BRIEF.md` from [`templates/PROJECT_BRIEF.md`](templates/PROJECT_BRIEF.md), adds a marked workflow-first block to the project's `AGENTS.md`, and makes sure its `CLAUDE.md` imports `@AGENTS.md`. Running it again changes nothing. Review the files before coding, then verify them in local setup or CI:
+This copies `PROJECT_BRIEF.md` from [`templates/PROJECT_BRIEF.md`](templates/PROJECT_BRIEF.md), adds marked workflow-first and project-brain blocks to the project's `AGENTS.md`, and makes sure its `CLAUDE.md` imports `@AGENTS.md`. Running it again changes nothing. Review the files before coding, then verify them in local setup or CI:
 
 ```sh
 python scripts/bootstrap_project.py /path/to/project --check
 ```
+
+### Project brain
+
+Create the local brain once per device, then let agents recall from it and propose candidates. Only `promote` makes a candidate trusted:
+
+```sh
+python scripts/project_brain.py init
+python scripts/project_brain.py recall "add inline editing to the orders table" --project /path/to/project
+python scripts/project_brain.py promote <id> --approved-by "<name>"
+```
+
+See [`references/project-brain.md`](references/project-brain.md).
 
 ### Spec Kit (optional, per application project)
 
@@ -114,6 +127,7 @@ Validate a checkout with:
 
 ```sh
 python scripts/validate_repo.py
+python -m unittest discover -s tests
 ```
 
 The validator checks package structure, internal links, frontmatter, versioning, secret-like text, and the presence of the research and release gates. GitHub Actions also checks the shell and PowerShell helpers.

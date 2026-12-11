@@ -15,6 +15,8 @@ Define the primary user workflow, acceptance criteria, non-goals, data and autho
 
 Read [`references/development-standard.md`](references/development-standard.md) for the canonical lifecycle and stopping conditions.
 
+Before building or changing application behavior, recall relevant trusted records from the local project brain, and apply only those that fit the current stack and design system. After the work is verified, propose genuinely reusable discoveries as candidates; promote one only on the user's explicit approval. See [`references/project-brain.md`](references/project-brain.md).
+
 When starting from an originating-chat handoff or preparing a new project, use [CHAT_TO_CLAUDE_HANDOFF.md](CHAT_TO_CLAUDE_HANDOFF.md) and [PROJECT_SETUP_CHECKLIST.md](PROJECT_SETUP_CHECKLIST.md) only when that setup context is relevant. If the project uses GitHub Spec Kit, treat its constitution and the current `specs/<feature>/` spec, plan, and tasks as the feature's requirements, and see [SPEC_DRIVEN_DEVELOPMENT.md](SPEC_DRIVEN_DEVELOPMENT.md).
 
 ## Research before greenfield code

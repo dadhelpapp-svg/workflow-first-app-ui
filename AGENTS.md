@@ -10,6 +10,10 @@ Before greenfield code, inspect local systems and compare credible maintained ba
 
 These are defaults, not mandatory technology choices. Project-level instructions and established project design systems take precedence.
 
+## Project brain default
+
+For application work, recall relevant trusted records from the local project brain before implementing, and propose verified, reusable discoveries as candidates afterward. Never promote a candidate without the user's explicit approval. See [references/project-brain.md](references/project-brain.md).
+
 ## Chat-to-Claude handoff default
 
 Before handing a software project to Claude Code, the originating chat should complete as much safe discovery, decision-making, and initial setup as its tools and authorization allow. For a new project, the minimum target is a coherent, runnable baseline with the framework, basic structure, scripts, environment example, smallest useful route or workflow, and baseline checks established.
