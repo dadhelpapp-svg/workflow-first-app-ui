@@ -29,6 +29,7 @@ TYPES = (
     "component",
     "component-library",
     "animation",
+    "theme",
     "equation",
     "functionality",
     "asset",
@@ -338,7 +339,7 @@ def validate_source_and_motion(entry: dict[str, Any], entry_type: str) -> list[s
             errors.append("animation records need motion (technique, reduced_motion)")
         elif motion.get("technique") == "library" and source is None:
             errors.append("library-based animations need source (name, url, version, access)")
-    if entry_type in ("component", "animation", "functionality") and not has_asset and source is None:
+    if entry_type in ("component", "animation", "theme", "functionality") and not has_asset and source is None:
         errors.append(f"{entry_type} records need a stored asset (references path) or a source to fetch it from")
     return errors
 

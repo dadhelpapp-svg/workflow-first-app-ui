@@ -33,6 +33,14 @@ Copy this template into the target project or the Claude Code task. Replace ever
 - Adoption decision: [baseline, bounded donor, design reference, or rejected]
 - Reason and known risks: [concise evidence]
 
+## Design plan
+
+For user-facing work, see the [design pass](../references/design-pass.md).
+
+- Visual system: [project's own design system, or the shared look record id from the project brain]
+- Screens: [per screen: primary action, layout, components and their sources, states, phone layout; or a link to the plan]
+- Screenshot check: [desktop 1440 × 900 and phone 390 × 844 screenshots done, or still required]
+
 ## Setup completed
 
 - [Framework and version]

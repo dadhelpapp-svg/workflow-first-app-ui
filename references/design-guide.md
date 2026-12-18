@@ -12,6 +12,7 @@ These defaults are inferred from repeated project decisions and corrections. An 
 
 ## System and components
 
+- Follow the [design pass](design-pass.md): start a new app from the shared look in the project brain rather than blank CSS, plan each screen before screen code, and check desktop and phone screenshots before calling UI work done.
 - Reuse project components, tokens, and interaction patterns before adding dependencies.
 - In compatible React applications, use existing shadcn-compatible primitives or official framework components as references before third-party kits.
 - Import the smallest useful component. Adapt it to the host APIs, naming, tokens, and accessibility behavior.

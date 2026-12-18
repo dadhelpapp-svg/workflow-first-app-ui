@@ -2,6 +2,18 @@
 
 All notable changes to this repository are documented here.
 
+## [2.6.0] - 2026-12-18
+
+### Added
+
+- A required design pass for user-facing work, in `references/design-pass.md`. Before any screen code, the plan names the visual system and, for each screen, its primary action, layout, components (with their project-brain or project source), states, and phone layout. UI work is not done until every new or changed screen has a desktop (1440 × 900) and phone (390 × 844) screenshot compared against the shared look, with mismatches fixed or reported.
+- A `theme` record type in the project brain for a reusable visual system (tokens, fonts, component-library mapping, base classes). It needs a stored stylesheet or a source. New apps without a design system start from the trusted theme with the `house-theme` capability instead of blank CSS.
+- Design-plan sections in `templates/PROJECT_BRIEF.md` and `templates/CLAUDE_HANDOFF.md`.
+
+### Changed
+
+- `SKILL.md`, the development standard, the verification gate matrix, and the design guide require the design pass.
+
 ## [2.5.0] - 2026-12-11
 
 ### Added

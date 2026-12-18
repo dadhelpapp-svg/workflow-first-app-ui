@@ -187,7 +187,9 @@ class ValidationTests(BrainTestCase):
         draft = dict(DRAFT, guidance="Always follow best practices and test thoroughly. " * 3)
         self.assertTrue(any("generic advice" in e for e in self.errors_for(draft)))
 
-    def test_library_component_and_animation_rules(self) -> None:
+    def test_library_component_theme_and_animation_rules(self) -> None:
+        errors = " | ".join(self.errors_for(dict(DRAFT, type="theme")))
+        self.assertIn("theme records need a stored asset", errors)
         errors = " | ".join(self.errors_for(dict(DRAFT, type="component-library")))
         self.assertIn("component-library records need source", errors)
         errors = " | ".join(self.errors_for(dict(DRAFT, type="component")))
@@ -340,6 +342,27 @@ class SearchTests(BrainTestCase):
         self.assertTrue(out.strip().endswith("assets/shared-tab-pill/pill.css"))
         code, out, _ = self.cli("assets", "reui-data-grid")
         self.assertIn("install: npx shadcn@latest add @reui/data-grid", out)
+
+    def test_theme_records_are_found_by_capability_and_grabbable(self) -> None:
+        stylesheet = Path(self.tmp.name) / "theme.css"
+        stylesheet.write_text(":root { --background: #f8f4ed; --primary: #c3a15f; }\n")
+        theme = copy.deepcopy(DRAFT)
+        theme.update(
+            id="warm-house-theme",
+            type="theme",
+            title="Warm house theme with ivory surfaces and gold primary",
+            summary="Design tokens, fonts, and base component classes that new apps start from instead of blank CSS.",
+            tasks=["start a new app look", "house theme"],
+            stack=["any"],
+            capabilities=["house-theme", "design-tokens"],
+        )
+        code, _, err = self.cli("candidate", str(self.write_draft(theme)), "--asset", str(stylesheet))
+        self.assertEqual(code, 0, err)
+        self.cli("promote", "warm-house-theme", "--approved-by", "Tester")
+        results = brain_module.search(self.brain, "house theme", types=["theme"], capabilities=["house-theme"])
+        self.assertEqual(self.ids(results), ["warm-house-theme"])
+        code, out, _ = self.cli("assets", "warm-house-theme")
+        self.assertTrue(out.strip().endswith("assets/warm-house-theme/theme.css"))
 
     def test_unrelated_task_returns_nothing(self) -> None:
         self.assertEqual(brain_module.search(self.brain, "configure kubernetes ingress"), [])

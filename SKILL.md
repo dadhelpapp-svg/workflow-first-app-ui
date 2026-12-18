@@ -29,6 +29,8 @@ For the research record and credibility gate, read [`references/existing-system-
 
 ## Design around the real workflow
 
+User-facing work gets a design pass. Before writing any screen code, put a design section in the plan: the visual system (the project's own, or for a new project the user's shared look, the trusted `house-theme` record in the project brain, instead of blank CSS), and for each screen its primary action, layout, the brain or project components it uses, its states, and its phone layout. Read [`references/design-pass.md`](references/design-pass.md) for the steps.
+
 For user-facing work, inspect the current product before proposing a visual direction. If the user likes the current UI, preserve its visual language and interaction model. Select components in this order:
 
 1. Reuse or compose existing project components.
@@ -52,12 +54,14 @@ When the project is not yet runnable, create only the baseline needed for the fi
 
 Run the checks that protect the changed behavior. A normal application gate includes relevant type, unit, business-rule, schema or contract, build, and lint checks. A UI change also needs a rendered primary workflow at representative desktop and mobile widths, keyboard and focus checks, console and failed-request inspection, and affected state coverage.
 
+UI work is not done until every new or changed screen has a screenshot at desktop (1440 × 900) and phone (390 × 844) size that has been compared against the shared look or the existing app, with mismatches fixed or reported. If the screens cannot be rendered, report the UI task as not done.
+
 Live integrations require live staging or deployed evidence when that proof is in scope and authorized; local mocks do not prove an external service worked. Read [`references/verification.md`](references/verification.md) before substantial or release-bound work, and [BROWSER_TESTING.md](BROWSER_TESTING.md) for the Playwright MCP setup and reporting standard.
 
 Do not claim accessibility, production readiness, or workflow completion from a static code scan alone.
 
 ## Hand off or release
 
-Report changed behavior, reused and external sources with license provenance, exact checks run, browser or live evidence, known risks, and unverified states. Keep commits focused and review the final diff for secrets and unrelated changes.
+Report changed behavior, reused and external sources with license provenance, exact checks run, browser or live evidence including the desktop and phone screenshots, known risks, and unverified states. Keep commits focused and review the final diff for secrets and unrelated changes.
 
 Prepare a branch and pull request when requested. Merging, production deployment, publishing, paid resources, external messages, and production data changes still require explicit authorization. Use [`references/portable-bootstrap.md`](references/portable-bootstrap.md) only for installation, cross-device setup, or a new handoff.
