@@ -9,7 +9,7 @@ Choose the smallest set of checks that can credibly prove the requested outcome.
 | Documentation or skill | Repository validator, skill validator, link check, helper syntax, reviewed rendered Markdown where layout matters |
 | Domain or business rule | Type check, focused unit and regression tests, boundary validation, unchanged compatibility cases |
 | API, schema, or persistence | Contract and schema tests, migration or policy execution in a safe environment, retry and failure behavior |
-| User interface | Type and build checks, affected component tests, rendered primary workflow, desktop and mobile, keyboard and focus, console and failed requests |
+| User interface | Type and build checks, affected component tests, rendered primary workflow, desktop (1440 × 900) and phone (390 × 844) screenshots of each changed screen compared against the shared look ([design pass](design-pass.md)), keyboard and focus, console and failed requests |
 | External integration | Deterministic local tests plus safe live staging or deployed evidence when authorized; returned IDs, metadata, or observable remote state |
 | Release candidate | Relevant gates above, final diff and secret review, source and license provenance, CI result, known risks and rollback path |
 

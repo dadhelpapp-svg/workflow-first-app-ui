@@ -43,7 +43,7 @@ Run the unchanged or newly prepared baseline before feature work. Record existin
 
 Identify state ownership, validation, authorization, side effects, failure recovery, and external interfaces. Keep presentation code from becoming the only home of business rules. Preserve stable identifiers, compatibility behavior, audit history, and idempotency where retries are possible. For monetary values, prefer integer minor units and explicit allocation or ownership records.
 
-For user-facing work, apply [`design-guide.md`](design-guide.md). Reuse implemented tokens and components. External UI sources are bounded donors, not replacements for routing, data models, authentication, or domain commands.
+For user-facing work, apply [`design-guide.md`](design-guide.md) and complete the first two steps of the [design pass](design-pass.md) before screen code: choose the visual system (the project's own, or the shared look from the project brain for a new project) and plan each screen's layout, components, states, and phone layout. Reuse implemented tokens and components. External UI sources are bounded donors, not replacements for routing, data models, authentication, or domain commands.
 
 ## 5. Implement a thin vertical slice
 
@@ -54,6 +54,8 @@ Use explicit labels for mock, preview, connected, and production behavior. Do no
 ## 6. Verify proportionately
 
 Use [`verification.md`](verification.md) to select gates. At minimum, test the changed business behavior at its lowest practical layer, run the repository's relevant checks, and exercise the primary outcome through its real interface.
+
+For user-facing work, finish the [design pass](design-pass.md): screenshots of every new or changed screen at desktop and phone size, compared against the shared look, with mismatches fixed or reported. UI work without them is not done.
 
 Rendered browser checks complement type, unit, business-rule, schema, and contract tests. Local fixtures do not prove a deployed service, external API, Apps Script, database policy, or production authorization. When live proof is required, use a safe environment and record the returned artifact or observable state.
 

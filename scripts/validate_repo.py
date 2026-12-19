@@ -30,6 +30,7 @@ REQUIRED_FILES = (
     "examples/new-react-project-handoff.md",
     "references/component-sources.md",
     "references/design-guide.md",
+    "references/design-pass.md",
     "references/development-standard.md",
     "references/existing-system-research.md",
     "references/portable-bootstrap.md",

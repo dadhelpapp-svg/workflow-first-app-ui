@@ -45,18 +45,19 @@ One JSON file per entry, named `<id>.json`. Unknown fields are rejected.
 }
 ```
 
-- `type` is one of `pattern`, `component`, `component-library`, `animation`, `equation`, `functionality`, `asset`, `pitfall`, or `workflow`.
+- `type` is one of `pattern`, `component`, `component-library`, `animation`, `theme`, `equation`, `functionality`, `asset`, `pitfall`, or `workflow`.
 - `stack` lists the technologies the record needs. Use `["any"]` for stack-independent records.
 - `license` is the license of the source, or `proprietary` for your own unlicensed code. Check it before copying a referenced asset.
 - Trusted records also carry `"approval": {"approved_by": "<name>", "date": "YYYY-MM-DD"}`, which only `promote` adds.
 
-## Component libraries, components, animations, equations, and functionality
+## Component libraries, components, animations, themes, equations, and functionality
 
-These records exist so an agent reuses a proven library, component, animation, formula, or feature instead of inventing one. Each must point at something concrete:
+These records exist so an agent reuses a proven library, component, animation, look, formula, or feature instead of inventing one. Each must point at something concrete:
 
 - `component-library` needs a `source`: `{"name", "url", "version", "access", "install"?}`, where `access` is `free`, `paid`, `mixed`, or `user-licensed`. Record which items you actually used when access is `mixed`.
 - `component` needs a stored file (`--asset`) or a `source`.
 - `animation` needs `motion`: `{"technique", "reduced_motion", "style"?, "duration_ms"?, "easing"?}`, where `technique` is `css`, `waapi`, `svg`, `canvas`, or `library`, and `reduced_motion` says what happens under `prefers-reduced-motion`. It also needs a stored file or a `source`, and a `library` technique needs a `source`.
+- `theme` is a visual system a new app starts from: design tokens (colors, fonts, spacing, radius, shadows), the component-library token mapping, and base component classes. It needs a stored stylesheet or a `source`. Give the user's default look the `house-theme` capability; the [design pass](design-pass.md) starts new apps from it.
 - `functionality` is a reusable feature implementation, such as a CSV export or an undo stack. It needs a stored file or a `source`.
 - `equation` needs `formula`: `{"expression", "variables", "test_cases", "notation"?, "tolerance"?}`. `expression` is plain Python arithmetic (numbers, input names, `+ - * / // % **`, `pi`, `e`, and `abs min max round sqrt exp log log10 sin cos tan atan2 floor ceil hypot`). `variables` gives each input's meaning and unit. `validate` evaluates every worked example in `test_cases`, so a wrong formula cannot become trusted. Store the project's implementation with `--asset` when one exists.
 

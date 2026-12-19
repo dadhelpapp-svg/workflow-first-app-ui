@@ -17,6 +17,7 @@ It helps an agent:
 - [`references/development-standard.md`](references/development-standard.md) is the canonical end-to-end lifecycle.
 - [`references/existing-system-research.md`](references/existing-system-research.md) defines the baseline-research gate before greenfield code.
 - [`references/design-guide.md`](references/design-guide.md) records the portable UI, UX, accessibility, and motion defaults.
+- [`references/design-pass.md`](references/design-pass.md) is the required design pass for user-facing work: shared look, per-screen plan, and desktop and phone screenshot check.
 - [`references/tool-routing.md`](references/tool-routing.md) assigns external design and verification tools non-conflicting roles.
 - [`references/verification.md`](references/verification.md) defines proportional quality gates.
 - [`references/project-brain.md`](references/project-brain.md) defines the local project brain: recall, candidates, validation, and the approval gate.
