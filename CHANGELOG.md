@@ -2,6 +2,12 @@
 
 All notable changes to this repository are documented here.
 
+## [2.8.0] - 2026-12-19
+
+### Added
+
+- A component style picker in the design pass. Component styles (buttons, cards, tables, inputs, status badges, active menu item, density) are a third axis next to theme and layout; the agent shows the picker during planning, records the picks, and builds them as variants in the project's component files.
+
 ## [2.7.0] - 2026-12-19
 
 ### Added

@@ -4,10 +4,11 @@ A user-facing build gets a real design pass: the look and every screen are decid
 
 The pass has three parts: start from the shared look, plan each screen, and check the rendered screens. During planning, the user picks the look and the layout from visual pickers before any screen code is written.
 
-A screen's design has two separate axes:
+A screen's design has three separate axes:
 
 - **Theme:** colours, fonts, corner radius, and shadows. It changes how the screen looks, not where things are.
 - **Layout:** the app shell every screen shares (sidebar, icon rail, inset sidebar, top navigation, sidebar with top bar, three columns) and each screen's page pattern (dashboard, data table, list and detail, board, calendar, settings form). It stays the same under any theme.
+- **Component styles:** how each piece is drawn, chosen once for the whole app: buttons (solid, soft tint, outline, pill), cards (bordered, shadow, filled), tables (lined, striped, boxed grid), inputs, status badges, the active menu item, and density.
 
 ## 1. Start from the shared look
 
@@ -27,14 +28,15 @@ Pick the visual system before any component or screen code:
 
 ### Show the user the pickers
 
-For a new app, a new screen family, or a redesign, show the user a theme picker and a layout picker during planning and wait for their picks before screen code. Skip this only when the project's implemented design system already fixes both, or the user says to skip it.
+For a new app, a new screen family, or a redesign, show the user a theme picker, a layout picker, and a component style picker during planning and wait for their picks before screen code. Skip this only when the project's implemented design system already fixes both, or the user says to skip it.
 
 - **Theme picker:** the user's existing [theme picker](https://claude.ai/artifact/MwM5AbNH8KbUczV4zXGhVL) (60 free tweakcn and daisyUI themes on a sample work-app screen, with Copy CSS). Offer the house theme first when one exists.
 - **Layout picker:** the user's existing [layout picker](https://claude.ai/artifact/Masn11Kb8PTUmf2W68SHsT) (six app shells and six page patterns on one sample screen, desktop and phone width, with Copy choice).
+- **Component style picker:** the user's existing [component style picker](https://claude.ai/artifact/YXGCUGSGnxAKEydRm3udTS) (variants for buttons, cards, tables, inputs, badges, menu items, and density on one sample screen, with Copy choice that names the shadcn/ui variant for each).
 
 Share the links when the agent can reach the user's artifacts. Otherwise, or when the app's domain differs enough that the sample screen would mislead, build a similar picker page that renders the candidate themes or layouts on a screen from this app's own workflow, using its real entities and primary action, and share it. A picker shows choices; it is not a design to copy pixel for pixel.
 
-Record the picks in the plan: the theme (brain record id, or source and preset name), the app shell (with its source block, for example shadcn/ui `sidebar-16`), and each screen's page pattern. A pick from an outside source goes into the project brain only as a candidate, and only after its licence is checked; promoting it needs the user's explicit approval.
+Record the picks in the plan: the theme (brain record id, or source and preset name), the app shell (with its source block, for example shadcn/ui `sidebar-16`), each screen's page pattern, and the component styles. Build the picked styles as variants in the project's own component files (for example a `soft` Button variant), not as one-off classes on screens. A pick from an outside source goes into the project brain only as a candidate, and only after its licence is checked; promoting it needs the user's explicit approval.
 
 Free layout sources, reviewed 2026-12-19 (verify each item's licence before reuse):
 
