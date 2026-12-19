@@ -29,7 +29,7 @@ For the research record and credibility gate, read [`references/existing-system-
 
 ## Design around the real workflow
 
-User-facing work gets a design pass. Before writing any screen code, put a design section in the plan: the visual system (the project's own, or for a new project the user's shared look, the trusted `house-theme` record in the project brain, instead of blank CSS), and for each screen its primary action, layout, the brain or project components it uses, its states, and its phone layout. Read [`references/design-pass.md`](references/design-pass.md) for the steps.
+User-facing work gets a design pass. Before writing any screen code, put a design section in the plan: the visual system (the project's own, or for a new project the user's shared look, the trusted `house-theme` record in the project brain, instead of blank CSS), and for each screen its primary action, layout, the brain or project components it uses, its states, and its phone layout. During that planning, show the user a theme picker and a layout picker (app shell and page patterns) and record their picks before screen code. Read [`references/design-pass.md`](references/design-pass.md) for the steps.
 
 For user-facing work, inspect the current product before proposing a visual direction. If the user likes the current UI, preserve its visual language and interaction model. Select components in this order:
 

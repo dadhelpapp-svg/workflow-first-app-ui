@@ -2,6 +2,16 @@
 
 All notable changes to this repository are documented here.
 
+## [2.7.0] - 2026-12-19
+
+### Added
+
+- Theme and layout pickers in the design pass (`references/design-pass.md`). During planning, the agent shows the user a theme picker and a layout picker (app shell plus per-screen page pattern) and records their picks before screen code, or builds a similar picker on the app's own screen when the shared ones can't be reached or don't fit. Includes a reviewed table of free layout sources and their licences.
+
+### Changed
+
+- The design-pass plan's Layout row names the picked app shell and page pattern. `SKILL.md` mentions the pickers.
+
 ## [2.6.0] - 2026-12-18
 
 ### Added
