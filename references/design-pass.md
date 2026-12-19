@@ -2,7 +2,7 @@
 
 A user-facing build gets a real design pass: the look and every screen are decided before screen code is written, and the rendered result is checked against that look before the work counts as done. This stops apps from shipping with hand-written, one-off CSS that later needs a separate fix-up pass.
 
-The pass has three parts: start from the shared look, plan each screen, and check the rendered screens. During planning, the user picks the look and the layout from visual pickers before any screen code is written.
+The pass has three parts: start from the shared look, plan each screen, and check the rendered screens. The agent chooses the look itself from the user's own house choices and common conventions for the kind of app, records why, and keeps going. The user does not have to pick each time; pickers are for when they want to choose or override.
 
 A screen's design has three separate axes:
 
@@ -24,19 +24,47 @@ Pick the visual system before any component or screen code:
    ```
 
    Copy its stored files into the project (for example `src/app/globals.css` and the Tailwind theme), load its fonts, and build on its tokens. Map any component library onto those tokens (shadcn/ui reads `--background`, `--primary`, and the rest) rather than keeping the library's default palette.
-3. **No trusted theme record, or the user asks for a different look.** Say so in the plan, and ask the user which look to use before writing screen code. Do not silently fall back to framework defaults or blank CSS.
+3. **No trusted theme record.** Choose a theme that suits the app (see the defaults below), say which and why in the plan, and continue. Do not silently fall back to framework defaults or blank CSS.
 
-### Show the user the pickers
+### Choose the layout and component styles without waiting
 
-For a new app, a new screen family, or a redesign, show the user a theme picker, a layout picker, and a component style picker during planning and wait for their picks before screen code. Skip this only when the project's implemented design system already fixes both, or the user says to skip it.
+Choose all three axes yourself, in this order, and write each choice and a one-line reason in the plan:
 
-- **Theme picker:** the user's existing [theme picker](https://claude.ai/artifact/MwM5AbNH8KbUczV4zXGhVL) (60 free tweakcn and daisyUI themes on a sample work-app screen, with Copy CSS). Offer the house theme first when one exists.
-- **Layout picker:** the user's existing [layout picker](https://claude.ai/artifact/Masn11Kb8PTUmf2W68SHsT) (six app shells and six page patterns on one sample screen, desktop and phone width, with Copy choice).
-- **Component style picker:** the user's existing [component style picker](https://claude.ai/artifact/YXGCUGSGnxAKEydRm3udTS) (variants for buttons, cards, tables, inputs, badges, menu items, and density on one sample screen, with Copy choice that names the shadcn/ui variant for each).
+1. The project's implemented design system, where it has one.
+2. The user's house records in the project brain: the `house-theme` theme, and any trusted records for house layout or component styles (`search "house" --type theme` or `--type component`).
+3. The conventions below for the kind of app or screen. These follow how well-regarded products in each category are built, not what a generator produces by default.
 
-Share the links when the agent can reach the user's artifacts. Otherwise, or when the app's domain differs enough that the sample screen would mislead, build a similar picker page that renders the candidate themes or layouts on a screen from this app's own workflow, using its real entities and primary action, and share it. A picker shows choices; it is not a design to copy pixel for pixel.
+| Kind of app | App shell | Notes |
+| --- | --- | --- |
+| Work app with 5+ sections (CRM, admin, back office, clinic, inventory) | Sidebar + top bar (shadcn/ui `sidebar-16`) | Search and account in the top bar |
+| Small tool with up to 5 sections | Top navigation | Content centred, max about 1200 px |
+| Dense data or board-heavy tool | Icon rail (`sidebar-07`) | Gives tables and boards the width |
+| Inbox, messages, tickets with saved views | Three columns (`sidebar-09`) | Views or folders in the middle column |
+| Customer-facing booking or portal | Top navigation, phone first | Large primary action, few choices per screen |
+| Marketing site or landing page | Header, full-width sections, footer | Not an app shell; follow `design-guide.md` and the content |
 
-Record the picks in the plan: the theme (brain record id, or source and preset name), the app shell (with its source block, for example shadcn/ui `sidebar-16`), each screen's page pattern, and the component styles. Build the picked styles as variants in the project's own component files (for example a `soft` Button variant), not as one-off classes on screens. A pick from an outside source goes into the project brain only as a candidate, and only after its licence is checked; promoting it needs the user's explicit approval.
+| The user's job on the screen | Page pattern |
+| --- | --- |
+| See what needs attention today | Dashboard of exceptions and next actions, not a wall of metrics |
+| Scan, sort, and bulk-act on records | Data table with search, filters, and paging |
+| Work through records one at a time | List + detail |
+| Move work through stages | Board |
+| Book or schedule | Calendar (week on desktop, agenda on phone) |
+| Change settings or fill a long form | Settings form in labelled sections |
+
+Component styles, unless a house record says otherwise: solid primary button with outline secondary, bordered cards without decorative shadows, lined table rows, outlined inputs, soft-tint status badges with text, tinted active menu item, normal density (compact for data-heavy tools). Build them as variants in the project's own component files (for example a `soft` Button variant), not as one-off classes on screens.
+
+Record the choices in the plan: the theme (brain record id, or source and preset name), the app shell (with its source block), each screen's page pattern, and the component styles.
+
+### Pickers, when the user wants to choose
+
+Show the pickers only when the user asks to choose, asks for a different look, or the app is a new kind of product with no house look and no clear convention. Otherwise do not wait on them.
+
+- [Theme picker](https://claude.ai/artifact/MwM5AbNH8KbUczV4zXGhVL): 60 free tweakcn and daisyUI themes on a sample work-app screen, with Copy CSS.
+- [Layout picker](https://claude.ai/artifact/Masn11Kb8PTUmf2W68SHsT): six app shells and six page patterns, desktop and phone width.
+- [Component style picker](https://claude.ai/artifact/YXGCUGSGnxAKEydRm3udTS): variants for buttons, cards, tables, inputs, badges, menu items, and density, with the shadcn/ui variant for each.
+
+When the agent can't reach these links, or the sample screen would mislead for this domain, build a similar picker on a screen from this app's own workflow. When the user settles on a choice that should apply to future apps, propose it as a project brain candidate (for example a `house` layout or component-style record); promoting it needs the user's explicit approval. A pick from an outside source goes in only after its licence is checked.
 
 Free layout sources, reviewed 2026-12-19 (verify each item's licence before reuse):
 
@@ -57,7 +85,7 @@ The plan, spec, or handoff for user-facing work includes a design section writte
 | Item | What to write |
 | --- | --- |
 | Purpose | The user's job on this screen and its one primary action |
-| Layout | The picked app shell and this screen's page pattern, then regions in order (shell, header, main, side panel), and what leads |
+| Layout | The chosen app shell and this screen's page pattern, then regions in order (shell, header, main, side panel), and what leads |
 | Components | Each component and where it comes from: project component, brain record id (`recall` or `search --type component`), library item, or new original component with the reason |
 | Content and data | The records, fields, and counts shown, and where each comes from |
 | States | Loading, empty, error, permission-limited, success, and recovery, where reachable |
@@ -81,6 +109,22 @@ Use the configured Playwright MCP server or Playwright scripts (see [`../BROWSER
 - no horizontal page overflow at phone width, and the primary action is reachable; and
 - the planned states render as designed.
 
-Fix mismatches and capture again. In the report, attach or link the final screenshots, name the screens and sizes checked, and list any mismatch left on purpose with its reason. Screenshots are evidence for review. They do not replace the keyboard, focus, console, and failed-request checks in [`verification.md`](verification.md), or the application's tests.
+### Remove the AI-default look
+
+Review every new or changed screen and state, not only the main page: navigation, empty, loading, error, and permission states, dialogs, toasts, forms and their validation, tables at their longest and emptiest, login and sign-up, 404 and error pages, page titles and favicon, and the footer of a site. Remove each of these unless the brief or the house look asks for it:
+
+- framework or library defaults left as they came (stock shadcn zinc, default blue links, system fonts, unstyled scrollbars and focus rings);
+- purple or indigo gradients, gradient text, glows, and glassmorphism used as decoration;
+- the generic page: a centred hero with a vague headline, three icon-in-circle feature cards, and a call to action;
+- a wall of identical stat cards that don't lead to records, and charts with made-up or meaningless data;
+- every block in a rounded card with a shadow, cards inside cards, and the same large radius on everything;
+- emoji used as icons, mixed icon sets, and icons that add nothing to a label;
+- everything centred, with the same spacing everywhere and no clear primary action;
+- placeholder or filler copy ("Welcome to your dashboard", "Lorem ipsum", "Get started today"), and labels that name the system rather than the user's task;
+- badges, pills, and colour used for decoration rather than status.
+
+Write the real content and data the user will see, use the house tokens for every colour, and give each screen one obvious next action. When a broad redesign tool such as Unslop or Impeccable is approved for the project (see [`tool-routing.md`](tool-routing.md)), its audit can add evidence here.
+
+Fix mismatches and AI-default patterns, and capture again. In the report, attach or link the final screenshots, name the screens and sizes checked, and list any mismatch left on purpose with its reason. Screenshots are evidence for review. They do not replace the keyboard, focus, console, and failed-request checks in [`verification.md`](verification.md), or the application's tests.
 
 If the app cannot be rendered (no runnable baseline, missing credentials, or no browser), report the design check as not done. Do not mark the UI task complete.
