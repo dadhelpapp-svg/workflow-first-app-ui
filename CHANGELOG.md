@@ -2,6 +2,17 @@
 
 All notable changes to this repository are documented here.
 
+## [2.8.0] - 2026-12-19
+
+### Changed
+
+- The design pass no longer waits on the user to pick a look. The agent chooses the theme, app shell, page patterns, and component styles from the project's design system, the user's house records, and per-app-type conventions, records each choice with a reason, and offers the theme, layout, and new component style pickers only when the user wants to choose.
+
+### Added
+
+- Component styles (buttons, cards, tables, inputs, status badges, active menu item, density) as a third design axis, with house defaults and a component style picker.
+- A "Remove the AI-default look" review in the design pass covering every screen and state, with a list of generic patterns to remove.
+
 ## [2.7.0] - 2026-12-19
 
 ### Added
