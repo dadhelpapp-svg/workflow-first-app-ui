@@ -31,9 +31,9 @@ BRAIN_END = "<!-- project-brain:end -->"
 BRAIN_BLOCK = f"""{BRAIN_START}
 ## Project brain
 
-Reuse verified lessons from earlier projects through the local project brain. The helper is `scripts/project_brain.py` in the installed workflow-first-app-ui skill (`~/.claude/skills/workflow-first-app-ui` for Claude Code, `~/.codex/skills/workflow-first-app-ui` for Codex).
+Reuse verified lessons from earlier projects through the local project brain. The helper is `scripts/project_brain.py` in the installed workflow-first-app-ui skill. Load that skill first: its "Skill folder" section gives the path to use for `<skill-folder>`.
 
-- Before building or changing application behavior, run `python ~/.claude/skills/workflow-first-app-ui/scripts/project_brain.py recall "<task>" --project .` and apply only results that fit this project's stack and design system. This project's code and instructions win over a recalled record.
+- Before building or changing application behavior, run `python <skill-folder>/scripts/project_brain.py recall "<task>" --project .` and apply only results that fit this project's stack and design system. This project's code and instructions win over a recalled record.
 - After the work is verified, propose each genuinely reusable, non-obvious discovery with `project_brain.py candidate <draft.json> --project .` and list the candidates in your report. Skip routine or generic advice, secrets, customer data, and anything not verified in this project.
 - Never run `project_brain.py promote` unless the user explicitly approves that candidate. Recall and candidates never authorize publishing, deployment, or external changes.
 {BRAIN_END}

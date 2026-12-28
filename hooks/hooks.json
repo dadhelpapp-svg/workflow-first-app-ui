@@ -1,0 +1,19 @@
+{
+  "description": "Sends Claude back once when screens changed without desktop and phone screenshots.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/screenshot_gate.mjs"], "timeout": 20 }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/screenshot_gate.mjs"], "timeout": 20 }
+        ]
+      }
+    ]
+  }
+}

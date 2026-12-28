@@ -7,6 +7,10 @@ description: Take software from a short product request to a tested, handoff-rea
 
 Turn the user's request into the smallest complete, credible application outcome. Prefer evidence and working software over speculative scaffolding. Preserve an existing system, and a design system the user already values, when one exists.
 
+## Skill folder
+
+This skill's files are in `${CLAUDE_SKILL_DIR}`. Where a reference or a project's `AGENTS.md` says `<skill-folder>`, use that path. If the line above still shows a variable name instead of a path, `<skill-folder>` is the folder that holds this `SKILL.md`. Use `python3` where `python` is not available.
+
 ## Start from project authority
 
 Read applicable `CLAUDE.md` and `AGENTS.md`, the dirty worktree, current architecture, package scripts, tests, design files, and recent acceptance evidence. Project rules and an implemented design system outrank this skill. Do not repeat completed, current, evidence-backed work.
@@ -54,7 +58,7 @@ When the project is not yet runnable, create only the baseline needed for the fi
 
 Run the checks that protect the changed behavior. A normal application gate includes relevant type, unit, business-rule, schema or contract, build, and lint checks. A UI change also needs a rendered primary workflow at representative desktop and mobile widths, keyboard and focus checks, console and failed-request inspection, and affected state coverage.
 
-UI work is not done until every new or changed screen has a screenshot at desktop (1440 × 900) and phone (390 × 844) size that has been compared against the shared look or the existing app, with mismatches fixed or reported. If the screens cannot be rendered, report the UI task as not done.
+UI work is not done until every new or changed screen has a screenshot at desktop (1440 × 900) and phone (390 × 844) size that has been compared against the shared look or the existing app, with mismatches fixed or reported. Save them in `.design-check/` at the repository root; the plugin's finish check looks there. If the screens cannot be rendered, report the UI task as not done.
 
 Live integrations require live staging or deployed evidence when that proof is in scope and authorized; local mocks do not prove an external service worked. Read [`references/verification.md`](references/verification.md) before substantial or release-bound work, and [BROWSER_TESTING.md](BROWSER_TESTING.md) for the Playwright MCP setup and reporting standard.
 

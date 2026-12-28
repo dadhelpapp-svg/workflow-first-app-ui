@@ -1,0 +1,9 @@
+{
+  "name": "workflow-first-app-ui",
+  "displayName": "Workflow-First Development",
+  "version": "2.9.0",
+  "description": "Workflow-first application development skill, with a check that sends Claude back once when screens changed without desktop and phone screenshots.",
+  "author": { "name": "dadhelpapp-svg" },
+  "repository": "https://github.com/dadhelpapp-svg/workflow-first-app-ui",
+  "license": "MIT"
+}

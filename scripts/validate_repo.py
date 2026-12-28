@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 import sys
 from pathlib import Path
@@ -11,6 +12,8 @@ from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED_FILES = (
+    ".claude-plugin/marketplace.json",
+    ".claude-plugin/plugin.json",
     ".github/workflows/validate.yml",
     "AGENTS.md",
     "BROWSER_TESTING.md",
@@ -28,6 +31,7 @@ REQUIRED_FILES = (
     "agents/openai.yaml",
     "examples/existing-ui-change-handoff.md",
     "examples/new-react-project-handoff.md",
+    "hooks/hooks.json",
     "references/component-sources.md",
     "references/design-guide.md",
     "references/design-pass.md",
@@ -42,11 +46,13 @@ REQUIRED_FILES = (
     "scripts/install.ps1",
     "scripts/install.sh",
     "scripts/project_brain.py",
+    "scripts/screenshot_gate.mjs",
     "templates/CLAUDE_HANDOFF.md",
     "templates/PROJECT_BRIEF.md",
     "templates/SPEC_KIT_CONSTITUTION.md",
     "tests/test_bootstrap_project.py",
     "tests/test_project_brain.py",
+    "tests/test_screenshot_gate.py",
 )
 
 MARKDOWN_LINK = re.compile(r"(?<!!)\[[^\]]+\]\(([^)]+)\)")
@@ -142,6 +148,22 @@ def validate_version(errors: list[str]) -> None:
         errors.append(f"CHANGELOG.md does not contain the current version {version}")
 
 
+def validate_plugin(errors: list[str]) -> None:
+    documents = {}
+    for name in (".claude-plugin/plugin.json", ".claude-plugin/marketplace.json", "hooks/hooks.json"):
+        try:
+            documents[name] = json.loads((ROOT / name).read_text(encoding="utf-8"))
+        except json.JSONDecodeError as error:
+            errors.append(f"{name} is not valid JSON: {error}")
+    plugin = documents.get(".claude-plugin/plugin.json", {})
+    version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
+    if plugin and plugin.get("version") != version:
+        errors.append(f".claude-plugin/plugin.json version must match VERSION ({version})")
+    marketplace = documents.get(".claude-plugin/marketplace.json", {})
+    if plugin and marketplace and plugin.get("name") not in [p.get("name") for p in marketplace.get("plugins", [])]:
+        errors.append(".claude-plugin/marketplace.json must list the plugin by its plugin.json name")
+
+
 def validate_source_review(errors: list[str]) -> None:
     path = ROOT / "references/component-sources.md"
     if not path.is_file():
@@ -172,7 +194,7 @@ def validate_bootstrap_reference(errors: list[str]) -> None:
 
 
 def validate_secrets(errors: list[str]) -> None:
-    text_suffixes = {".md", ".ps1", ".py", ".sh", ".yaml", ".yml"}
+    text_suffixes = {".json", ".md", ".mjs", ".ps1", ".py", ".sh", ".yaml", ".yml"}
     text_files = sorted(
         path
         for path in ROOT.rglob("*")
@@ -202,6 +224,7 @@ def main() -> int:
     validate_canonical_guidance(errors)
     validate_links(errors)
     validate_version(errors)
+    validate_plugin(errors)
     validate_source_review(errors)
     validate_bootstrap_reference(errors)
     validate_secrets(errors)
