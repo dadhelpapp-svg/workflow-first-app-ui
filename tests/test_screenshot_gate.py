@@ -80,7 +80,7 @@ class ScreenshotGateTests(unittest.TestCase):
         first = self.stop()
         self.assertEqual(first["decision"], "block")
         self.assertIn("src/Page.tsx", first["reason"])
-        self.assertIn("desktop (1440 x 900) and phone (390 x 844)", first["reason"])
+        self.assertIn("desktop (1440 x 900) or phone (390 x 844)", first["reason"])
         second = self.stop(stop_hook_active=True)
         self.assertNotIn("decision", second)
         self.assertIn("no new desktop or phone screenshot", second["systemMessage"])
@@ -128,7 +128,7 @@ class ScreenshotGateTests(unittest.TestCase):
         self.write(".design-check/phone.png", png(390, 200))
         self.write(".design-check/broken.png", b"no")
         os.utime(self.app / ".design-check/phone.png", (now, now))
-        self.assertIn("desktop (1440 x 900) and phone (390 x 844)", self.stop()["reason"])
+        self.assertIn("desktop (1440 x 900) or phone (390 x 844)", self.stop()["reason"])
 
     def test_non_screen_work_is_quiet(self) -> None:
         self.start()

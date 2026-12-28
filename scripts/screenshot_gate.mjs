@@ -124,7 +124,7 @@ function recordStart(input, file) {
 function reason(start, changes, missing) {
   const files = changes.map(([file]) => file);
   const shown = files.slice(0, 8).join(', ') + (files.length > 8 ? `, and ${files.length - 8} more` : '');
-  const sizes = missing.map(label => `${label} (${SIZES[label].join(' x ')})`).join(' and ');
+  const sizes = missing.map(label => `${label} (${SIZES[label].join(' x ')})`).join(' or ');
   return `Screen files changed in this session (${shown}), and there is no ${sizes} screenshot newer than the last change. `
     + `Render each changed screen, save full-page PNG or JPEG screenshots in ${path.join(start.root, '.design-check')}, look at them, `
     + 'fix what is wrong, and name them in the report. If that folder is new, put a .gitignore containing * in it. '
