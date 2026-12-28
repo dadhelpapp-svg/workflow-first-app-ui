@@ -77,7 +77,7 @@ These records exist so an agent reuses a proven library, component, animation, l
 ## Commands
 
 ```sh
-brain="python ~/.claude/skills/workflow-first-app-ui/scripts/project_brain.py"
+brain="python <skill-folder>/scripts/project_brain.py"   # see "Skill folder" in SKILL.md
 $brain init                                        # create the folders (idempotent)
 $brain recall "add inline editing to the orders table" --project .
 $brain search "autosave" --stack vue --capability autosave --type workflow --full
@@ -117,7 +117,7 @@ $brain validate
 Install the skill (see [`portable-bootstrap.md`](portable-bootstrap.md)), run `project_brain.py init` once per device, then bootstrap each project:
 
 ```sh
-python ~/.claude/skills/workflow-first-app-ui/scripts/bootstrap_project.py /path/to/project
+python <skill-folder>/scripts/bootstrap_project.py /path/to/project
 ```
 
 The bootstrap adds a marked project-brain block to the project's `AGENTS.md`, which `CLAUDE.md` imports with `@AGENTS.md`, so Claude Code and Codex follow the same workflow. Running it again changes nothing, and `--check` fails if the block is missing.

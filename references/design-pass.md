@@ -18,7 +18,7 @@ Pick the visual system before any component or screen code:
 2. **New project, or a project with no design system.** Start from the user's shared look in the project brain: the trusted `theme` record with the `house-theme` capability.
 
    ```sh
-   brain="python ~/.claude/skills/workflow-first-app-ui/scripts/project_brain.py"
+   brain="python <skill-folder>/scripts/project_brain.py"
    $brain search "house theme" --type theme --capability house-theme --full
    $brain assets <theme-id>       # the stylesheet and config files to copy
    ```
@@ -108,6 +108,10 @@ Use the configured Playwright MCP server or Playwright scripts (see [`../BROWSER
 - no default browser or library styling shows through (unstyled buttons, default blue links, system fonts);
 - no horizontal page overflow at phone width, and the primary action is reachable; and
 - the planned states render as designed.
+
+Save the screenshots as PNG or JPEG in `.design-check/` at the repository root, with a `.gitignore` containing `*` in that folder so they are not committed.
+
+**Finish check (Claude Code plugin only).** When the skill is installed as a plugin, a hook compares the repository with its state at the start of the session. If screen files changed (`.tsx`, `.jsx`, `.vue`, `.svelte`, `.astro`, `.html`, or stylesheets) and there is no desktop and phone screenshot newer than the last change in `.design-check/` or `.playwright-mcp/`, Claude is sent back once. It does not repeat for the same changes. The check sees only file times and image sizes. It cannot tell whether every screen was captured or whether the result looks right, so the comparison above is still the agent's job.
 
 ### Remove the AI-default look
 

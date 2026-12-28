@@ -1,0 +1,12 @@
+{
+  "name": "workflow-first",
+  "description": "Workflow-first application development plugin.",
+  "owner": { "name": "dadhelpapp-svg" },
+  "plugins": [
+    {
+      "name": "workflow-first-app-ui",
+      "source": "./",
+      "description": "Workflow-first application development skill with a desktop and phone screenshot check."
+    }
+  ]
+}

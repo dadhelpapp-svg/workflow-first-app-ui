@@ -8,7 +8,7 @@ Contributions should improve workflow-centered application work without expandin
 2. Keep `SKILL.md` concise. Put conditional detail in a focused reference, template, example, or deterministic script.
 3. Preserve project authority, user intent, business logic, and authorization boundaries.
 4. Do not include premium source code, credentials, production data, customer information, or copied material without redistribution rights.
-5. Update `CHANGELOG.md` for a user-visible change and `VERSION` for a release.
+5. Update `CHANGELOG.md` for a user-visible change, and `VERSION` and `.claude-plugin/plugin.json` together for a release.
 
 ## Component-source changes
 

@@ -2,6 +2,8 @@
 
 ## Install or update the skill
 
+In Claude Code, install the plugin (see the [README](../README.md#claude-code)); it includes the finish check. The rest of this section covers a plain skill checkout, which Codex uses. Keep only one of the two in Claude Code, or the skill is listed twice.
+
 Clone the repository into the Claude Code skills directory (`~/.claude/skills/workflow-first-app-ui`), the Codex skills directory (`~/.codex/skills/workflow-first-app-ui`), or both on each device, or run the platform helper in `scripts/` (`--codex` or `--all` for the shell helper, `-Target Codex` or `-Target All` for PowerShell). The helpers only fast-forward an existing checkout; they do not overwrite divergent local changes, and they run the repository validator after installing.
 
 After installation or update:

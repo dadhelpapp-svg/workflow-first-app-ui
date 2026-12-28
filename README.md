@@ -18,6 +18,7 @@ It helps an agent:
 - [`references/existing-system-research.md`](references/existing-system-research.md) defines the baseline-research gate before greenfield code.
 - [`references/design-guide.md`](references/design-guide.md) records the portable UI, UX, accessibility, and motion defaults.
 - [`references/design-pass.md`](references/design-pass.md) is the required design pass for user-facing work: shared look, per-screen plan, and desktop and phone screenshot check.
+- [`hooks/hooks.json`](hooks/hooks.json) and [`scripts/screenshot_gate.mjs`](scripts/screenshot_gate.mjs) are the plugin's finish check for desktop and phone screenshots.
 - [`references/tool-routing.md`](references/tool-routing.md) assigns external design and verification tools non-conflicting roles.
 - [`references/verification.md`](references/verification.md) defines proportional quality gates.
 - [`references/project-brain.md`](references/project-brain.md) defines the local project brain: recall, candidates, validation, and the approval gate.
@@ -45,7 +46,20 @@ The global defaults are intentionally subordinate to project-level instructions 
 
 ### Claude Code
 
-Clone this repository into your personal Claude Code skills directory:
+Install the plugin. Run these inside a Claude Code session, then start a new session:
+
+```text
+/plugin marketplace add dadhelpapp-svg/workflow-first-app-ui
+/plugin install workflow-first-app-ui@workflow-first
+```
+
+The plugin is this skill plus one finish check: if screens changed in the session and there are no new desktop and phone screenshots, Claude is sent back once. The check needs Node.js and Git on your `PATH`, and works when the session starts inside the app's repository. See [`references/design-pass.md`](references/design-pass.md) for what it can and cannot see. Invoke the skill with `/workflow-first-app-ui:workflow-first-app-ui`, or let Claude select it.
+
+If you installed the skill as a plain checkout before, move `~/.claude/skills/workflow-first-app-ui` away so it is not listed twice. A project bootstrapped before 2.9.0 has the old checkout path in its `AGENTS.md`: delete the marked project-brain block there and run the bootstrap again.
+
+#### Without the plugin
+
+To install only the skill, without the finish check, clone this repository into your personal Claude Code skills directory:
 
 ```bash
 git clone https://github.com/dadhelpapp-svg/workflow-first-app-ui.git ~/.claude/skills/workflow-first-app-ui

@@ -2,6 +2,17 @@
 
 All notable changes to this repository are documented here.
 
+## [2.9.0] - 2026-12-28
+
+### Added
+
+- Claude Code plugin packaging: `.claude-plugin/plugin.json`, and a marketplace file so the repository can be added with `/plugin marketplace add`.
+- A finish check in the plugin (`hooks/hooks.json`, `scripts/screenshot_gate.mjs`). If screen files changed in the session and there is no newer desktop (1440 × 900) and phone (390 × 844) screenshot, Claude is sent back once. It ignores non-screen files, changes from before the session, and commits from the default branch. CI tests it on Linux and Windows.
+
+### Changed
+
+- Guides and the project bootstrap block use `<skill-folder>`, which `SKILL.md` resolves, instead of a fixed `~/.claude/skills` path. Projects bootstrapped earlier keep the old path until their project-brain block is replaced.
+
 ## [2.8.0] - 2026-12-19
 
 ### Changed
